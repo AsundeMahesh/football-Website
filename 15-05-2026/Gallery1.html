@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Football Club </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="team.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: sans-serif;
+
+    }
+
+    body {
+        background: #111827;
+        color: rgb(255, 255, 255);
+    }
+
+    header {
+        width: 100%;
+        position: sticky;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        background: rgba(12, 37, 8, 0.7);
+        padding: 18px 8%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        font-size: 32px;
+        font-weight: bold;
+        color: #00ff88;
+    }
+
+    nav ul {
+        display: flex;
+        list-style: none;
+        gap: 30px;
+    }
+
+    nav ul li a {
+        text-decoration: none;
+        color: white;
+        font-size: 18px;
+        transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+        color: #c2f712;
+    }
+
+    .hero {
+        width: 100%;
+        height: 100vh;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .slides {
+        width: 300%;
+        height: 100%;
+        display: flex;
+        animation: slide 10s infinite;
+    }
+
+    .slide {
+        width: 100%;
+        height: 100vh;
+        position: relative;
+        background-size: cover;
+        background-position: center;
+    }
+
+    .slide::before {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        top: 0;
+        left: 0;
+    }
+
+    .slide-content {
+        position: absolute;
+        top: 50%;
+        left: 8%;
+        transform: translateY(-50%);
+        z-index: 2;
+    }
+
+    .slide-content h1 {
+        font-size: 70px;
+        margin-bottom: 20px;
+    }
+
+    .slide-content p {
+        font-size: 22px;
+        margin-bottom: 25px;
+        max-width: 600px;
+        line-height: 1.5;
+    }
+
+    .btn {
+        padding: 15px 35px;
+        background: #00ff88;
+        color: black;
+        text-decoration: none;
+        font-size: 18px;
+        font-weight: bold;
+        border-radius: 5px;
+        transition: 0.3s;
+    }
+
+    .btn:hover {
+        background: white;
+    }
+
+    @keyframes slide {
+        0% {
+            margin-left: 0;
+        }
+
+        30% {
+            margin-left: 0;
+        }
+
+        35% {
+            margin-left: -100%;
+        }
+
+        65% {
+            margin-left: -100%;
+        }
+
+        70% {
+            margin-left: -200%;
+        }
+
+        100% {
+            margin-left: -200%;
+        }
+    }
+
+    @media (max-width:1200px) {
+
+        header {
+            padding: 18px 5%;
+        }
+
+        .slide-content h1 {
+            font-size: 55px;
+        }
+
+        .slide-content p {
+            font-size: 20px;
+            max-width: 500px;
+        }
+
+    }
+
+    @media (max-width:992px) {
+
+        .logo {
+            font-size: 26px;
+        }
+
+        nav ul {
+            gap: 18px;
+        }
+
+        nav ul li a {
+            font-size: 16px;
+        }
+
+
+        .slide-content h1 {
+            font-size: 42px;
+        }
+
+        .slide-content p {
+            font-size: 18px;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            font-size: 16px;
+        }
+
+    }
+
+    @media (max-width:768px) {
+
+
+        header {
+            flex-direction: column;
+            gap: 15px;
+            text-align: center;
+        }
+
+        nav ul {
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+
+        .hero {
+            height: 85vh;
+        }
+
+        .slide {
+            height: 85vh;
+        }
+
+
+        .slide-content {
+            left: 5%;
+            right: 5%;
+            text-align: center;
+        }
+
+        .slide-content h1 {
+            font-size: 32px;
+        }
+
+        .slide-content p {
+            font-size: 16px;
+            max-width: 100%;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            font-size: 15px;
+        }
+
+    }
+
+    @media (max-width:480px) {
+
+        .logo {
+            font-size: 22px;
+        }
+
+        nav ul li a {
+            font-size: 14px;
+        }
+
+
+        .slide-content h1 {
+            font-size: 26px;
+        }
+
+        .slide-content p {
+            font-size: 14px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            font-size: 14px;
+        }
+
+    }
+
+    .gallery {
+        padding: 80px 8%;
+    }
+
+    .gallery-title {
+        text-align: center;
+        font-size: 45px;
+        margin-bottom: 50px;
+        text-transform: uppercase;
+        color: #00ff88;
+        letter-spacing: 3px;
+        animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+        from {
+            text-shadow: 0 0 10px #00ff88;
+        }
+
+        to {
+            text-shadow: 0 0 25px #00ff88,
+                0 0 40px #00ff88;
+        }
+    }
+
+    .gallery-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+
+    }
+
+    .gallery-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: 0.5s;
+        animation: fadeUp 1s ease;
+    }
+
+    .gallery-card img {
+        width: 100%;
+        height: 350px;
+        object-fit: cover;
+        display: block;
+        transition: 0.6s;
+    }
+
+
+    .gallery-card:hover img {
+        transform: scale(1.1) rotate(30deg);
+    }
+
+
+    .overlay {
+        position: absolute;
+        bottom: -100%;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to top,
+                rgba(0, 0, 0, 0.9),
+                rgba(0, 255, 136, 0.2));
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: 0.5s;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .gallery-card:hover .overlay {
+        bottom: 0;
+    }
+
+    .overlay h3 {
+        font-size: 28px;
+        margin-bottom: 10px;
+        color: #00ff88;
+    }
+
+    .overlay p {
+        font-size: 15px;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+
+    .gallery-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(0, 255, 136, 0.4);
+    }
+
+    @keyframes fadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (max-width: 1200px) {
+
+        .gallery {
+            padding: 70px 6%;
+        }
+
+        .gallery-title {
+            font-size: 40px;
+        }
+
+        .gallery-container {
+            gap: 22px;
+        }
+
+        .gallery-card img {
+            height: 320px;
+        }
+    }
+
+
+    @media (max-width: 992px) {
+
+        .gallery-title {
+            font-size: 36px;
+            margin-bottom: 40px;
+        }
+
+        .gallery-container {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .gallery-card img {
+            height: 300px;
+        }
+
+        .overlay h3 {
+            font-size: 24px;
+        }
+
+        .overlay p {
+            font-size: 14px;
+        }
+    }
+
+
+    @media (max-width: 768px) {
+
+        .gallery {
+            padding: 60px 5%;
+        }
+
+        .gallery-title {
+            font-size: 30px;
+            letter-spacing: 2px;
+        }
+
+        .gallery-container {
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        .gallery-card {
+            max-width: 500px;
+            margin: auto;
+        }
+
+        .gallery-card img {
+            height: 320px;
+        }
+
+        .overlay {
+            padding: 15px;
+        }
+
+        .overlay h3 {
+            font-size: 22px;
+        }
+
+        .overlay p {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .overlay button {
+            padding: 10px 24px;
+            font-size: 14px;
+        }
+    }
+
+
+    @media (max-width: 480px) {
+
+        .gallery {
+            padding: 50px 4%;
+        }
+
+        .gallery-title {
+            font-size: 24px;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        .gallery-card {
+            border-radius: 15px;
+        }
+
+        .gallery-card img {
+            height: 250px;
+        }
+
+        .overlay h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .overlay p {
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .overlay button {
+            padding: 9px 20px;
+            font-size: 13px;
+        }
+    }
+
+
+    @media (max-width: 320px) {
+
+        .gallery-title {
+            font-size: 20px;
+        }
+
+        .gallery-card img {
+            height: 220px;
+        }
+
+        .overlay h3 {
+            font-size: 18px;
+        }
+
+        .overlay p {
+            font-size: 12px;
+        }
+
+        .overlay button {
+            padding: 8px 16px;
+            font-size: 12px;
+        }
+    }
+
+    .player1-section {
+        width: 100%;
+        padding: 100px 0;
+        background: #111827;
+        overflow: hidden;
+    }
+
+
+
+    .section-title {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+
+    .section-title h1 {
+        font-size: 60px;
+        color: #00ff88;
+        margin-bottom: 15px;
+    }
+
+    .section-title p {
+        color: #00ff88;
+        font-size: 22px;
+    }
+
+
+
+    .marquee {
+        width: 100%;
+        overflow: hidden;
+        position: relative;
+    }
+
+    /* MOVING CONTENT */
+
+    .marquee-content {
+        display: flex;
+        width: max-content;
+        gap: 30px;
+
+        animation: scrollCars 20s linear infinite;
+    }
+
+    .player1-card {
+        width: 350px;
+        background: #0b0f1a;
+        border-radius: 25px;
+        overflow: hidden;
+        flex-shrink: 0;
+
+        transition: 0.5s;
+    }
+
+    .player1-card:hover {
+        transform: translateY(-15px);
+        box-shadow: 0 0 30px rgba(21, 250, 32, 0.4);
+    }
+
+    .player1-card img {
+        width: 100%;
+        height: 240px;
+        object-fit: cover;
+
+        transition: 0.5s;
+    }
+
+    .payer1-card:hover img {
+        transform: scale(1.08);
+    }
+
+    .player1-card h3 {
+        text-align: center;
+        padding: 20px;
+        font-size: 28px;
+        color: white;
+    }
+
+    .player1-card h3:hover {
+        color: #00ff88;
+        font-size: 35px;
+    }
+
+    @keyframes scrollCars {
+
+        from {
+            transform: translateX(0);
+        }
+
+        to {
+            transform: translateX(-100%);
+        }
+    }
+
+
+
+
+
+    .footer {
+        background: #0b0f1a;
+        color: #fff;
+        padding: 70px 10% 20px;
+    }
+
+    .footer-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 40px;
+    }
+
+    .footer-box h2,
+    .footer-box h3 {
+        margin-bottom: 20px;
+        color: #00ff88;
+    }
+
+    .footer-box p {
+        line-height: 1.8;
+        color: #ccc;
+    }
+
+    .footer-box ul {
+        list-style: none;
+    }
+
+    .footer-box ul li {
+        margin: 12px 0;
+    }
+
+    .footer-box ul li a {
+        color: #fff;
+        text-decoration: none;
+        transition: 0.4s;
+    }
+
+    .footer-box ul li a:hover {
+        color: #00ff88;
+        padding-left: 5px;
+    }
+
+    .social-icons {
+        margin-top: 20px;
+    }
+
+    .social-icons a {
+        width: 40px;
+        height: 40px;
+        background: #111827;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 50%;
+        margin-right: 10px;
+        color: #fff;
+        text-decoration: none;
+        transition: 0.4s;
+    }
+
+    .social-icons a:hover {
+        background: #00ff88;
+        color: #000;
+        transform: translateY(-5px);
+    }
+
+    .footer-bottom {
+        text-align: center;
+        margin-top: 50px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 20px;
+        color: #aaa;
+    }
+
+    @media (min-width: 1400px) {
+
+        .footer {
+            padding: 90px 12% 25px;
+        }
+
+        .footer-container {
+            gap: 50px;
+        }
+
+        .footer-box h2,
+        .footer-box h3 {
+            font-size: 32px;
+        }
+
+        .footer-box p,
+        .footer-box ul li a {
+            font-size: 18px;
+        }
+
+        .social-icons a {
+            width: 48px;
+            height: 48px;
+            font-size: 18px;
+        }
+
+        .footer-bottom {
+            font-size: 16px;
+        }
+    }
+
+
+    @media (max-width: 1200px) {
+
+        .footer {
+            padding: 70px 6% 20px;
+        }
+
+        .footer-container {
+            gap: 30px;
+        }
+
+        .footer-box h2,
+        .footer-box h3 {
+            font-size: 26px;
+        }
+
+        .footer-box p,
+        .footer-box ul li a {
+            font-size: 15px;
+        }
+    }
+
+
+
+    @media (max-width: 992px) {
+
+        .footer-container {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .footer-box h2,
+        .footer-box h3 {
+            font-size: 24px;
+        }
+
+        .footer-box p,
+        .footer-box ul li a {
+            font-size: 14px;
+        }
+
+        .social-icons a {
+            width: 38px;
+            height: 38px;
+        }
+    }
+
+
+
+    @media (max-width: 768px) {
+
+        .footer {
+            padding: 60px 5% 20px;
+        }
+
+        .footer-container {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+
+        .footer-box {
+            margin-bottom: 20px;
+        }
+
+        .footer-box h2,
+        .footer-box h3 {
+            font-size: 22px;
+        }
+
+        .footer-box p,
+        .footer-box ul li a {
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .social-icons {
+            margin-top: 15px;
+        }
+
+        .social-icons a {
+            margin: 5px;
+        }
+
+        .footer-bottom {
+            margin-top: 30px;
+            font-size: 13px;
+        }
+    }
+
+
+
+    @media (max-width: 480px) {
+
+        .footer {
+            padding: 50px 4% 15px;
+        }
+
+        .footer-box h2,
+        .footer-box h3 {
+            font-size: 20px;
+        }
+
+        .footer-box p,
+        .footer-box ul li a {
+            font-size: 13px;
+        }
+
+        .social-icons a {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+
+        .footer-bottom {
+            font-size: 12px;
+            padding-top: 15px;
+        }
+    }
+</style>
+</head>
+
+<body>
+    <header>
+        <div class="logo"><i class="fas fa-football"></i>Football</div>
+        <nav>
+            <ul>
+                <li><a href="home1.html">Home</a></li>
+                <li><a href="About1.html">About</a></li>
+                <li><a href="OurTeam1.html">Our Team</a></li>
+                <li><a href="Gallery1.html">Gallery</a></li>
+                <li><a href="contact1.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <section class="hero">
+
+        <div class="slides">
+
+            <div class="slide" style="background-image:url('https://wallpapercave.com/wp/I4eyDfe.jpg');">
+
+                <div class="slide-content">
+                    <h1>Play With Passion</h1>
+                    <p>
+                        Welcome to Our football club with modern
+                    </p>
+
+                    <a href="#" class="btn">Join Team</a>
+                </div>
+            </div>
+
+            <div class="slide"
+                style="background-image:url('https://wallpapers.com/images/hd/footballer-pictures-2t8yzz1i2jz0xeei.jpg');">
+
+                <div class="slide-content">
+                    <h1>Victory Starts Here</h1>
+                    <p>
+                        Train hard, play smart, and dominate every football match
+                        with confidence and teamwork.
+                    </p>
+
+                    <a href="#" class="btn">Explore More</a>
+                </div>
+            </div>
+
+            <div class="slide" style="background-image:url('https://wallpaperaccess.com/full/1637842.jpg');">
+
+                <div class="slide-content">
+                    <h1>Feel The Energy</h1>
+                    <p>
+                        Experience the excitement of football with stunning visuals
+                        and smooth responsive design.
+                    </p>
+
+                    <a href="#" class="btn">Watch Matches</a>
+                </div>
+            </div>
+
+
+        </div>
+
+    </section>
+    <section class="gallery">
+
+        <h1 class="gallery-title">Football Gallery</h1>
+
+        <div class="gallery-container">
+
+            <!-- CARD 1 -->
+            <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=1200&auto=format&fit=crop"
+                    alt="">
+
+                <div class="overlay">
+                    <h3>Champions</h3>
+                    <p>Feel the energy of football champions in action.</p>
+
+                </div>
+            </div>
+
+            <!-- CARD 2 -->
+            <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1517927033932-b3d18e61fb3a?q=80&w=1200&auto=format&fit=crop"
+                    alt="">
+
+                <div class="overlay">
+                    <h3>Match Day</h3>
+                    <p>Experience the thrilling moments from the stadium.</p>
+
+                </div>
+            </div>
+
+            <!-- CARD 3 -->
+            <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?q=80&w=1200&auto=format&fit=crop"
+                    alt="">
+
+                <div class="overlay">
+                    <h3>Football Fans</h3>
+                    <p>Supporters cheering with passion and excitement.</p>
+
+                </div>
+            </div>
+
+            <!-- CARD 4 -->
+            <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?q=80&w=1200&auto=format&fit=crop"
+                    alt="">
+
+                <div class="overlay">
+                    <h3>Winning Goal</h3>
+                    <p>The unforgettable moment of scoring the winning goal.</p>
+
+                </div>
+            </div>
+            <!-- CARD 5 -->
+            <div class="gallery-card">
+                <img src="https://wallpapers.com/images/featured/football-players-hd-emqpbm760h1avxrx.jpg" alt="">
+
+                <div class="overlay">
+                    <h3>Players</h3>
+                    <p>Supporters cheering with passion and excitement.</p>
+
+                </div>
+            </div>
+            <!-- CARD 6 -->
+            <div class="gallery-card">
+                <img src="https://wallpaperaccess.com/full/1884509.jpg" alt="">
+
+                <div class="overlay">
+                    <h3>Match</h3>
+                    <p>Supporters cheering with passion and excitement.</p>
+
+                </div>
+            </div>
+            <!-- CARD 7-->
+            <div class="gallery-card">
+                <img src="https://wallpapercave.com/wp/wp2704925.jpg" alt="">
+
+                <div class="overlay">
+                    <h3>Captain</h3>
+                    <p>Supporters cheering with passion and excitement.</p>
+
+                </div>
+            </div>
+            <!-- CARD 8-->
+            <div class="gallery-card">
+                <img src="https://getwallpapers.com/wallpaper/full/2/0/a/1331396-soccer-desktop-wallpaper-3840x2160-for-retina.jpg"
+                    alt="">
+
+                <div class="overlay">
+                    <h3>Game On</h3>
+                    <p>Supporters cheering with passion and excitement.</p>
+
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+    <section class="player1-section">
+
+        <div class="section-title">
+            <h1>Top players</h1>
+            <p>World top most football</p>
+        </div>
+
+        <!-- MARQUEE -->
+
+        <div class="marquee">
+
+            <div class="marquee-content">
+
+
+                <div class="player1-card">
+                    <img src="https://images2.minutemediacdn.com/image/upload/c_crop,x_0,y_0,w_1024,h_682/c_fill,w_1440,ar_3:2,f_auto,q_auto,g_auto/images%2FvoltaxMediaLibrary%2Fmmsport%2Fsi%2F01kmr0wd4sfvsr0yt5zz.jpg"
+                        alt="">
+                    <h3>Lionel Messi</h3>
+                </div>
+
+
+                <div class="player1-card">
+                    <img src="https://images2.minutemediacdn.com/image/upload/c_crop,x_0,y_0,w_1024,h_682/c_fill,w_1440,ar_3:2,f_auto,q_auto,g_auto/images%2FvoltaxMediaLibrary%2Fmmsport%2Fsi%2F01kmr1rjdxxca761qx0s.jpg"
+                        alt="">
+                    <h3>Pedri</h3>
+                </div>
+
+
+                <div class="player1-card">
+                    <img src="https://images2.minutemediacdn.com/image/upload/c_crop,x_0,y_30,w_1024,h_682/c_fill,w_1440,ar_3:2,f_auto,q_auto,g_auto/images%2FvoltaxMediaLibrary%2Fmmsport%2Fsi%2F01kmr249td0ev9rbe4cj.jpg"
+                        alt="">
+                    <h3>Lamine Yamal</h3>
+                </div>
+
+
+                <div class="player1-card">
+                    <img src="https://images2.minutemediacdn.com/image/upload/c_crop,x_0,y_0,w_1024,h_682/c_fill,w_1440,ar_3:2,f_auto,q_auto,g_auto/images%2FvoltaxMediaLibrary%2Fmmsport%2Fsi%2F01kmr1nsrr7x8s5vphdh.jpg"
+                        alt="">
+                    <h3>Harry Kane</h3>
+                </div>
+
+
+                <div class="player1-card">
+                    <img src="https://images2.minutemediacdn.com/image/upload/c_crop,x_0,y_0,w_1024,h_682/c_fill,w_1440,ar_3:2,f_auto,q_auto,g_auto/images%2FvoltaxMediaLibrary%2Fmmsport%2Fsi%2F01kmr1e18qv03cw66mny.jpg"
+                        alt="">
+                    <h3>Erling Haaland</h3>
+                </div>
+
+
+                <div class="player1-card">
+                    <img src="https://images2.minutemediacdn.com/image/upload/c_crop,x_0,y_0,w_1024,h_682/c_fill,w_1440,ar_3:2,f_auto,q_auto,g_auto/images%2FvoltaxMediaLibrary%2Fmmsport%2Fsi%2F01kmr1abgdnb0k0vygd4.jpg"
+                        alt="">
+                    <h3>Raphinha</h3>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+
+
+            <div class="footer-box">
+                <h2>Football Club</h2>
+                <p>
+                    Passion, teamwork, and victory. Join our football club and stay updated
+                    with the latest matches, news, and events.
+                </p>
+
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+
+            <div class="footer-box">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Players</a></li>
+                    <li><a href="#">Matches</a></li>
+                    <li><a href="#">Gallery</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+
+
+            <div class="footer-box">
+                <h3>Contact Us</h3>
+                <p>Email: footballclub@gmail.com</p>
+                <p>Phone: +91 98765 43210</p>
+                <p>Location: Bangalore, India</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Football Club | All Rights Reserved</p>
+        </div>
+    </footer>
+
+
+</body>
+
+</html>

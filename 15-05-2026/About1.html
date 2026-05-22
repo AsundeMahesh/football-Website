@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Football About </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="team.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0d1117;
+            color: #fff;
+        }
+
+        header {
+            width: 100%;
+            position: sticky;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            background: rgba(12, 37, 8, 0.7);
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #00ff88;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #c2f712;
+        }
+
+        .hero {
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .slides {
+            width: 300%;
+            height: 100%;
+            display: flex;
+            animation: slide 10s infinite;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            top: 0;
+            left: 0;
+        }
+
+        .slide-content {
+            position: absolute;
+            top: 50%;
+            left: 8%;
+            transform: translateY(-50%);
+            z-index: 2;
+        }
+
+        .slide-content h1 {
+            font-size: 70px;
+            margin-bottom: 20px;
+        }
+
+        .slide-content p {
+            font-size: 22px;
+            margin-bottom: 25px;
+            max-width: 600px;
+            line-height: 1.5;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            background: #00ff88;
+            color: black;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: white;
+        }
+
+        @keyframes slide {
+            0% {
+                margin-left: 0;
+            }
+
+            30% {
+                margin-left: 0;
+            }
+
+            35% {
+                margin-left: -100%;
+            }
+
+            65% {
+                margin-left: -100%;
+            }
+
+            70% {
+                margin-left: -200%;
+            }
+
+            100% {
+                margin-left: -200%;
+            }
+        }
+
+        @media (max-width:1200px) {
+
+            header {
+                padding: 18px 5%;
+            }
+
+            .slide-content h1 {
+                font-size: 55px;
+            }
+
+            .slide-content p {
+                font-size: 20px;
+                max-width: 500px;
+            }
+
+        }
+
+        @media (max-width:992px) {
+
+            .logo {
+                font-size: 26px;
+            }
+
+            nav ul {
+                gap: 18px;
+            }
+
+            nav ul li a {
+                font-size: 16px;
+            }
+
+
+            .slide-content h1 {
+                font-size: 42px;
+            }
+
+            .slide-content p {
+                font-size: 18px;
+            }
+
+            .btn {
+                padding: 14px 28px;
+                font-size: 16px;
+            }
+
+        }
+
+        @media (max-width:768px) {
+
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+
+            .hero {
+                height: 85vh;
+            }
+
+            .slide {
+                height: 85vh;
+            }
+
+
+            .slide-content {
+                left: 5%;
+                right: 5%;
+                text-align: center;
+            }
+
+            .slide-content h1 {
+                font-size: 32px;
+            }
+
+            .slide-content p {
+                font-size: 16px;
+                max-width: 100%;
+            }
+
+            .btn {
+                padding: 12px 24px;
+                font-size: 15px;
+            }
+
+        }
+
+        @media (max-width:480px) {
+
+            .logo {
+                font-size: 22px;
+            }
+
+            nav ul li a {
+                font-size: 14px;
+            }
+
+
+            .slide-content h1 {
+                font-size: 26px;
+            }
+
+            .slide-content p {
+                font-size: 14px;
+            }
+
+            .btn {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+
+        }
+
+
+
+        .about {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 10%;
+            gap: 60px;
+            overflow: hidden;
+        }
+
+        .about-image {
+            flex: 1;
+            animation: slideLeft 6s ease infinite;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: 0.5s;
+        }
+
+        .about-image img:hover {
+            transform: scale(1.05);
+        }
+
+
+        .about-content {
+            flex: 1;
+            animation: slideRight 5s ease infinite;
+        }
+
+        .about-content h4 {
+            color: #ffcc00;
+            font-size: 20px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .about-content h1 {
+            font-size: 50px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .about-content p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+
+        .about-btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background: #ffcc00;
+            color: #000;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: 0.4s;
+        }
+
+        .about-btn:hover {
+            background: #fff;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 255, 136, 0.4);
+        }
+
+        .about-reverse {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: row-reverse;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 10%;
+            gap: 60px;
+            overflow: hidden;
+        }
+
+        .about-image img:hover {
+            transform: scale(1.05) rotate(5deg);
+        }
+
+
+        .about-content h5 {
+            color: #ff3c00;
+            font-size: 18px;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .about-btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background: #ffcc00;
+            color: #000;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: 0.4s;
+        }
+
+        .about-btn:hover {
+            background: #fff;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 255, 136, 0.4);
+        }
+
+        @keyframes slideLeft {
+            from {
+                opacity: 0;
+                transform: translateY(-100px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideRight {
+            from {
+                opacity: 0;
+                transform: translateY(100px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        .about-section {
+            width: 100%;
+            padding: 90px 8%;
+        }
+
+        .about-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .reverse {
+            flex-direction: row-reverse;
+        }
+
+        @media (min-width: 1400px) {
+
+            .about,
+            .about-reverse,
+            .about-section {
+                padding: 100px 12%;
+                gap: 80px;
+            }
+
+            .about-content h1 {
+                font-size: 60px;
+            }
+
+            .about-content p {
+                font-size: 20px;
+                line-height: 2;
+            }
+
+            .about-btn {
+                padding: 16px 40px;
+                font-size: 18px;
+            }
+
+        }
+
+
+        @media (max-width: 1200px) {
+
+            .about,
+            .about-reverse,
+            .about-section {
+                padding: 80px 6%;
+                gap: 40px;
+            }
+
+            .about-content h1 {
+                font-size: 42px;
+            }
+
+            .about-content p {
+                font-size: 16px;
+            }
+
+            .about-image img {
+                width: 100%;
+            }
+
+        }
+
+
+
+        @media (max-width: 992px) {
+
+            .about,
+            .about-reverse,
+            .about-container,
+            .reverse {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .about-content h1 {
+                font-size: 36px;
+            }
+
+            .about-content p {
+                font-size: 15px;
+                line-height: 1.7;
+            }
+
+            .about-image img {
+                max-width: 100%;
+            }
+
+
+        }
+
+
+        /* =========================================
+   Mobile Devices
+========================================= */
+        @media (max-width: 768px) {
+
+            .about,
+            .about-reverse,
+            .about-section {
+                padding: 60px 5%;
+            }
+
+            .about-content h4,
+            .about-content h5 {
+                font-size: 16px;
+            }
+
+            .about-content h1 {
+                font-size: 30px;
+            }
+
+            .about-content p {
+                font-size: 14px;
+            }
+
+            .about-btn {
+                padding: 12px 28px;
+                font-size: 14px;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .about,
+            .about-reverse,
+            .about-section {
+                padding: 50px 4%;
+                gap: 30px;
+            }
+
+            .about-content h1 {
+                font-size: 24px;
+                line-height: 1.4;
+            }
+
+            .about-content p {
+                font-size: 13px;
+            }
+
+            .about-btn {
+                padding: 10px 24px;
+                font-size: 13px;
+            }
+        }
+
+        .footer {
+            background: #0b0f1a;
+            color: #fff;
+            padding: 70px 10% 20px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+
+        .footer-box h2,
+        .footer-box h3 {
+            margin-bottom: 20px;
+            color: #00ff88;
+        }
+
+        .footer-box p {
+            line-height: 1.8;
+            color: #ccc;
+        }
+
+        .footer-box ul {
+            list-style: none;
+        }
+
+        .footer-box ul li {
+            margin: 12px 0;
+        }
+
+        .footer-box ul li a {
+            color: #fff;
+            text-decoration: none;
+            transition: 0.4s;
+        }
+
+        .footer-box ul li a:hover {
+            color: #00ff88;
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background: #111827;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            margin-right: 10px;
+            color: #fff;
+            text-decoration: none;
+            transition: 0.4s;
+        }
+
+        .social-icons a:hover {
+            background: #00ff88;
+            color: #000;
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 50px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            color: #aaa;
+        }
+
+        @media (max-width: 992px) {
+
+            .footer {
+                padding: 60px 6% 20px;
+            }
+
+            .footer-container {
+                gap: 30px;
+            }
+
+            .footer-box h2,
+            .footer-box h3 {
+                font-size: 24px;
+            }
+
+            .footer-box p,
+            .footer-box ul li a {
+                font-size: 15px;
+            }
+
+            .social-icons a {
+                width: 38px;
+                height: 38px;
+            }
+        }
+
+
+        /*Mobile Devices */
+        @media (max-width: 768px) {
+
+            .footer {
+                padding: 50px 5% 20px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-box {
+                margin-bottom: 20px;
+            }
+
+            .footer-box h2,
+            .footer-box h3 {
+                font-size: 22px;
+            }
+
+            .footer-box p,
+            .footer-box ul li a {
+                font-size: 14px;
+                line-height: 1.7;
+            }
+
+            .social-icons {
+                justify-content: center;
+            }
+
+            .social-icons a {
+                margin: 8px;
+            }
+
+            .footer-bottom {
+                margin-top: 30px;
+                font-size: 14px;
+            }
+        }
+
+
+        /*Small Mobile Devices*/
+        @media (max-width: 480px) {
+
+            .footer {
+                padding: 40px 4% 15px;
+            }
+
+            .footer-box h2,
+            .footer-box h3 {
+                font-size: 20px;
+            }
+
+            .footer-box p,
+            .footer-box ul li a {
+                font-size: 13px;
+            }
+
+            .social-icons a {
+                width: 35px;
+                height: 35px;
+                font-size: 14px;
+            }
+
+            .footer-bottom {
+                font-size: 13px;
+                padding-top: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo"><i class="fas fa-football"></i>Football</div>
+        <nav>
+            <ul>
+                <li><a href="home1.html">Home</a></li>
+                <li><a href="About1.html">About</a></li>
+                <li><a href="OurTeam1.html">Our Team</a></li>
+                <li><a href="Gallery1.html">Gallery</a></li>
+                <li><a href="contact1.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <section class="hero">
+
+        <div class="slides">
+
+            <div class="slide" style="background-image:url('https://wallpaperaccess.com/full/1222875.jpg');">
+
+                <div class="slide-content">
+                    <h1>Play With Passion</h1>
+                    <p>
+                        Welcome to Our football club with modern
+                    </p>
+
+                    <a href="#" class="btn">Join Team</a>
+                </div>
+            </div>
+
+            <div class="slide" style="background-image:url('https://wallpapercave.com/wp/wp13639113.jpg');">
+
+                <div class="slide-content">
+                    <h1>Victory Starts Here</h1>
+                    <p>
+                        Train hard, play smart, and dominate every football match
+                        with confidence and teamwork.
+                    </p>
+
+                    <a href="#" class="btn">Explore More</a>
+                </div>
+            </div>
+
+            <div class="slide" style="background-image:url('https://wallpapercave.com/wp/wp6823381.jpg');">
+
+                <div class="slide-content">
+                    <h1>Feel The Energy</h1>
+                    <p>
+                        Experience the excitement of football with stunning visuals
+                        and smooth responsive design.
+                    </p>
+
+                    <a href="#" class="btn">Watch Matches</a>
+                </div>
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <section class="about">
+
+
+        <div class="about-image">
+            <img src="https://images5.alphacoders.com/324/324020.jpg" alt="Football Team">
+        </div>
+
+        <div class="about-content">
+            <h4>ABOUT CLUB</h4>
+            <h1>Passion For Football</h1>
+            <p>
+                Our football club is built on teamwork, dedication, and passion for the game.
+                We train hard, play with pride, and inspire the next generation of football players.
+                Join us and experience the energy, excitement, and spirit of football.
+            </p>
+
+            <a href="#" class="about-btn">Read More</a>
+        </div>
+
+
+    </section>
+    <section class="about-reverse">
+
+
+        <div class="about-image">
+            <img src="https://wallpapers.com/images/hd/football-snapshot-cristiano-ronaldo-hd-4k-ayy5lztb67nqv6fl.jpg"
+                alt="Football Team">
+        </div>
+
+        <div class="about-content">
+            <h4>ABOUT CLUB</h4>
+            <h1>Passion For Football</h1>
+            <p>
+                Our football club is built on teamwork, dedication, and passion for the game.
+                We train hard, play with pride, and inspire the next generation of football players.
+                Join us and experience the energy, excitement, and spirit of football.
+            </p>
+
+            <a href="#" class="about-btn">Read More</a>
+        </div>
+
+
+    </section>
+    <section class="about" id="about">
+
+        <div class="about-image">
+            <img src="https://images.pexels.com/photos/30542689/pexels-photo-30542689.jpeg?cs=srgb&dl=pexels-franco-monsalvo-252430633-30542689.jpg&fm=jpg"
+                alt="Football Club">
+        </div>
+
+        <div class="about-content">
+            <h4>ABOUT OUR CLUB</h4>
+            <h1>We Are The Best Football Club</h1>
+            <p>
+                Welcome to our football club where passion, teamwork, and victory come together.
+                We train hard, play with dedication, and inspire young football talents to achieve greatness.
+            </p>
+
+            <a href="#" class="about-btn">Read More</a>
+        </div>
+
+    </section>
+    <section class="about-section ">
+
+        <div class="about-container">
+
+            <div class="about-content">
+                <h5>ABOUT CLUB</h5>
+                <h1>Passion For Football & Victory</h1>
+                <p>
+                    Our football club is built on teamwork, discipline, and passion.
+                    We inspire young players to achieve greatness both on and off the field.
+                </p>
+
+                <a href="#" class="about-btn">Read More</a>
+            </div>
+
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?q=80&w=1200" alt="">
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SECTION 2 -->
+
+    <section class="about-section section2">
+
+        <div class="about-container reverse">
+
+            <div class="about-content">
+                <h5>OUR HISTORY</h5>
+                <h1>Building Champions Since 1998</h1>
+                <p>
+                    From local tournaments to national championships,
+                    our journey has been filled with unforgettable moments and proud victories.
+                </p>
+
+                <a href="#" class="about-btn">Explore</a>
+            </div>
+
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1517927033932-b3d18e61fb3a?q=80&w=1200" alt="">
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SECTION 3 -->
+
+    <section class="about-section section3">
+
+        <div class="about-container">
+
+            <div class="about-content">
+                <h5>TRAINING</h5>
+                <h1>Professional Coaching & Fitness</h1>
+                <p>
+                    Our expert coaches focus on skill development, teamwork,
+                    fitness, and strategy to help players perform at their best.
+                </p>
+
+                <a href="#" class="about-btn">Join Now</a>
+            </div>
+
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1518604666860-9ed391f76460?q=80&w=1200" alt="">
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SECTION 4 -->
+
+    <section class="about-section section4">
+
+        <div class="about-container reverse">
+
+            <div class="about-content">
+                <h5>OUR FANS</h5>
+                <h1>The Heartbeat Of Our Club</h1>
+                <p>
+                    Our supporters bring energy, motivation, and strength to every match.
+                    Their passion drives us toward success every season.
+                </p>
+
+                <a href="#" class="about-btn">View Fans</a>
+            </div>
+
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1547347298-4074fc3086f0?q=80&w=1200" alt="">
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SECTION 5 -->
+
+    <section class="about-section section5">
+
+        <div class="about-container">
+
+            <div class="about-content">
+                <h5>OUR GOAL</h5>
+                <h1>Future Stars Of Football</h1>
+                <p>
+                    We aim to create opportunities for talented players and help them
+                    reach professional levels through dedication and hard work.
+                </p>
+
+                <a href="#" class="about-btn">Contact Us</a>
+            </div>
+
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?q=80&w=1200" alt="">
+            </div>
+
+        </div>
+
+    </section>
+    <footer class="footer">
+        <div class="footer-container">
+
+
+            <div class="footer-box">
+                <h2>Football Club</h2>
+                <p>
+                    Passion, teamwork, and victory. Join our football club and stay updated
+                    with the latest matches, news, and events.
+                </p>
+
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+
+            <div class="footer-box">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Players</a></li>
+                    <li><a href="#">Matches</a></li>
+                    <li><a href="#">Gallery</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+
+
+            <div class="footer-box">
+                <h3>Contact Us</h3>
+                <p>Email: footballclub@gmail.com</p>
+                <p>Phone: +91 98765 43210</p>
+                <p>Location: Bangalore, India</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Football Club | All Rights Reserved</p>
+        </div>
+    </footer>
+
+
+
+</body>
+
+</html>

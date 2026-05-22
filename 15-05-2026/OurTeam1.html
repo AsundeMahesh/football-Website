@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Football Club </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="team.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: sans-serif;
+
+    }
+
+    body {
+        background: #111827;
+        color: rgb(255, 255, 255);
+    }
+
+    header {
+        width: 100%;
+        position: sticky;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        background: rgba(12, 37, 8, 0.7);
+        padding: 18px 8%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        font-size: 32px;
+        font-weight: bold;
+        color: #00ff88;
+    }
+
+    nav ul {
+        display: flex;
+        list-style: none;
+        gap: 30px;
+    }
+
+    nav ul li a {
+        text-decoration: none;
+        color: white;
+        font-size: 18px;
+        transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+        color: #c2f712;
+    }
+
+    .hero {
+        width: 100%;
+        height: 100vh;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .slides {
+        width: 300%;
+        height: 100%;
+        display: flex;
+        animation: slide 10s infinite;
+    }
+
+    .slide {
+        width: 100%;
+        height: 100vh;
+        position: relative;
+        background-size: cover;
+        background-position: center;
+    }
+
+    .slide::before {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        top: 0;
+        left: 0;
+    }
+
+    .slide-content {
+        position: absolute;
+        top: 50%;
+        left: 8%;
+        transform: translateY(-50%);
+        z-index: 2;
+    }
+
+    .slide-content h1 {
+        font-size: 70px;
+        margin-bottom: 20px;
+    }
+
+    .slide-content p {
+        font-size: 22px;
+        margin-bottom: 25px;
+        max-width: 600px;
+        line-height: 1.5;
+    }
+
+    .btn {
+        padding: 15px 35px;
+        background: #00ff88;
+        color: black;
+        text-decoration: none;
+        font-size: 18px;
+        font-weight: bold;
+        border-radius: 5px;
+        transition: 0.3s;
+    }
+
+    .btn:hover {
+        background: white;
+    }
+
+    @keyframes slide {
+        0% {
+            margin-left: 0;
+        }
+
+        30% {
+            margin-left: 0;
+        }
+
+        35% {
+            margin-left: -100%;
+        }
+
+        65% {
+            margin-left: -100%;
+        }
+
+        70% {
+            margin-left: -200%;
+        }
+
+        100% {
+            margin-left: -200%;
+        }
+    }
+
+    @media (max-width:1200px) {
+
+        header {
+            padding: 18px 5%;
+        }
+
+        .slide-content h1 {
+            font-size: 55px;
+        }
+
+        .slide-content p {
+            font-size: 20px;
+            max-width: 500px;
+        }
+
+    }
+
+    @media (max-width:992px) {
+
+        .logo {
+            font-size: 26px;
+        }
+
+        nav ul {
+            gap: 18px;
+        }
+
+        nav ul li a {
+            font-size: 16px;
+        }
+
+
+        .slide-content h1 {
+            font-size: 42px;
+        }
+
+        .slide-content p {
+            font-size: 18px;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            font-size: 16px;
+        }
+
+    }
+
+    @media (max-width:768px) {
+
+
+        header {
+            flex-direction: column;
+            gap: 15px;
+            text-align: center;
+        }
+
+        nav ul {
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+
+        .hero {
+            height: 85vh;
+        }
+
+        .slide {
+            height: 85vh;
+        }
+
+
+        .slide-content {
+            left: 5%;
+            right: 5%;
+            text-align: center;
+        }
+
+        .slide-content h1 {
+            font-size: 32px;
+        }
+
+        .slide-content p {
+            font-size: 16px;
+            max-width: 100%;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            font-size: 15px;
+        }
+
+    }
+
+    @media (max-width:480px) {
+
+        .logo {
+            font-size: 22px;
+        }
+
+        nav ul li a {
+            font-size: 14px;
+        }
+
+
+        .slide-content h1 {
+            font-size: 26px;
+        }
+
+        .slide-content p {
+            font-size: 14px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            font-size: 14px;
+        }
+
+    }
+
+    .our-team {
+        padding: 80px 10%;
+        background: #0b0f1a;
+    }
+
+    .team-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+    }
+
+    .team1-card {
+        overflow: hidden;
+        border-radius: 20px;
+        position: relative;
+        cursor: pointer;
+        animation: zoomIn 1s ease;
+    }
+
+    .team1-card img {
+        width: 100%;
+        height: 350px;
+        object-fit: cover;
+        display: block;
+        transition: 0.5s ease;
+        border-radius: 20px;
+    }
+
+    .team1-card:hover img {
+        transform: scale(1.12) rotate(-360deg);
+        filter: brightness(70%);
+    }
+
+
+    .team1-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 20px;
+        background: linear-gradient(45deg, transparent, rgba(0, 255, 136, 0.4), transparent);
+        opacity: 0;
+        transition: 0.5s;
+    }
+
+    .team1-card:hover::before {
+        opacity: 1;
+    }
+
+
+    @keyframes zoomIn {
+        from {
+            opacity: 0;
+            transform: scale(0.8);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+
+    @media(max-width:768px) {
+
+        .team1-card img {
+            height: 280px;
+        }
+
+    }
+
+    @media (min-width: 1400px) {
+
+        .our-team {
+            padding: 100px 12%;
+        }
+
+        .team-container {
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .team1-card img {
+            height: 420px;
+        }
+    }
+
+
+
+    @media (max-width: 1200px) {
+
+        .our-team {
+            padding: 80px 6%;
+        }
+
+        .team-container {
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .team1-card img {
+            height: 320px;
+        }
+    }
+
+
+
+    @media (max-width: 992px) {
+
+        .our-team {
+            padding: 70px 5%;
+        }
+
+        .team-container {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .team1-card img {
+            height: 300px;
+        }
+    }
+
+
+
+    @media (max-width: 768px) {
+
+        .our-team {
+            padding: 60px 5%;
+        }
+
+        .team-container {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .team1-card img {
+            height: 280px;
+        }
+
+        .team1-card:hover img {
+            transform: scale(1.05);
+        }
+    }
+
+
+    @media (max-width: 480px) {
+
+        .our-team {
+            padding: 50px 4%;
+        }
+
+        .team1-card img {
+            height: 240px;
+            border-radius: 15px;
+        }
+
+        .team1-card {
+            border-radius: 15px;
+        }
+    }
+
+    .ranking-section {
+        width: 100%;
+        padding: 50px 5%;
+    }
+
+    .title {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .title h1 {
+        font-size: 42px;
+        margin-bottom: 10px;
+        color: #00ff88;
+    }
+
+    .title p {
+        color: #00ff88;
+        font-size: 16px;
+    }
+
+    .ranking-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 30px;
+    }
+
+    .ranking-box {
+        background: #0b0f1a;
+        padding: 25px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        animation: fadeUp 1s ease;
+    }
+
+    .ranking-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 20px;
+        font-size: 14px;
+        color: #00ff88;
+    }
+
+    .table-head {
+        display: grid;
+        grid-template-columns: 60px 1fr 150px 100px;
+        padding: 15px 20px;
+        font-weight: bold;
+        font-size: 15px;
+    }
+
+    .team-card {
+        background: #fff;
+        color: #111;
+        border-radius: 18px;
+        padding: 20px;
+        margin-bottom: 18px;
+
+        display: grid;
+        grid-template-columns: 60px 1fr 150px 100px;
+        align-items: center;
+
+        transition: 0.4s;
+        animation: slideIn 0.8s ease;
+    }
+
+    .team-card:hover {
+        transform: translateY(-5px) scale(1.02);
+    }
+
+    .team-info {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    .team-info img {
+        width: 45px;
+        height: 30px;
+        object-fit: cover;
+        border-radius: 4px;
+    }
+
+    .points {
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    .change {
+        font-weight: bold;
+        font-size: 18px;
+        color: green;
+    }
+
+    .negative {
+        color: red;
+    }
+
+    .ranking-btn {
+        margin-top: 25px;
+        display: inline-block;
+        padding: 14px 30px;
+        border: 2px solid #00ff88;
+        border-radius: 40px;
+        color: #fff;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.4s;
+    }
+
+    .ranking-btn:hover {
+        background: #fff;
+        color: #0047b3;
+    }
+
+
+
+    @keyframes fadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateX(-40px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @media (min-width: 1400px) {
+
+        .ranking-section {
+            padding: 70px 10%;
+        }
+
+        .title h1 {
+            font-size: 55px;
+        }
+
+        .title p {
+            font-size: 20px;
+        }
+
+        .ranking-container {
+            gap: 40px;
+        }
+
+        .team-card,
+        .table-head {
+            grid-template-columns: 70px 1fr 180px 120px;
+        }
+
+        .team-info {
+            font-size: 22px;
+        }
+
+        .points,
+        .change {
+            font-size: 22px;
+        }
+    }
+
+
+    @media (max-width: 1200px) {
+
+        .ranking-section {
+            padding: 60px 6%;
+        }
+
+        .title h1 {
+            font-size: 40px;
+        }
+
+        .ranking-container {
+            gap: 25px;
+        }
+
+        .team-card,
+        .table-head {
+            grid-template-columns: 50px 1fr 120px 80px;
+        }
+
+        .team-info {
+            font-size: 18px;
+        }
+
+        .points,
+        .change {
+            font-size: 18px;
+        }
+    }
+
+
+
+    @media (max-width: 992px) {
+
+        .ranking-container {
+            grid-template-columns: 1fr;
+        }
+
+        .title h1 {
+            font-size: 34px;
+        }
+
+        .title p {
+            font-size: 15px;
+        }
+
+        .ranking-box {
+            padding: 20px;
+        }
+
+        .team-card,
+        .table-head {
+            grid-template-columns: 40px 1fr 100px 70px;
+            padding: 12px;
+        }
+
+        .team-info {
+            gap: 10px;
+            font-size: 16px;
+        }
+
+        .team-info img {
+            width: 38px;
+            height: 26px;
+        }
+
+        .points,
+        .change {
+            font-size: 16px;
+        }
+    }
+
+
+
+    @media (max-width: 768px) {
+
+        .ranking-section {
+            padding: 50px 4%;
+        }
+
+        .title h1 {
+            font-size: 28px;
+        }
+
+        .title p {
+            font-size: 14px;
+        }
+
+        .ranking-header {
+            flex-direction: column;
+            gap: 8px;
+            font-size: 13px;
+        }
+
+        .table-head {
+            display: none;
+        }
+
+        .team-card {
+            grid-template-columns: 1fr;
+            text-align: center;
+            gap: 12px;
+            padding: 18px;
+        }
+
+        .team-info {
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .points,
+        .change {
+            font-size: 15px;
+        }
+
+        .ranking-btn {
+            width: 100%;
+            text-align: center;
+            padding: 12px;
+            font-size: 14px;
+        }
+    }
+
+
+
+    @media (max-width: 480px) {
+
+        .title h1 {
+            font-size: 24px;
+        }
+
+        .title p {
+            font-size: 13px;
+        }
+
+        .ranking-box {
+            padding: 15px;
+            border-radius: 15px;
+        }
+
+        .team-card {
+            padding: 15px;
+            border-radius: 15px;
+        }
+
+        .team-info {
+            flex-direction: column;
+            gap: 8px;
+            font-size: 15px;
+        }
+
+        .team-info img {
+            width: 35px;
+            height: 24px;
+        }
+
+        .points,
+        .change {
+            font-size: 14px;
+        }
+
+        .ranking-btn {
+            font-size: 13px;
+            padding: 10px;
+        }
+    }
+
+
+
+    .footer {
+        background: #0b0f1a;
+        color: #fff;
+        padding: 70px 10% 20px;
+    }
+
+    .footer-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 40px;
+    }
+
+    .footer-box h2,
+    .footer-box h3 {
+        margin-bottom: 20px;
+        color: #00ff88;
+    }
+
+    .footer-box p {
+        line-height: 1.8;
+        color: #ccc;
+    }
+
+    .footer-box ul {
+        list-style: none;
+    }
+
+    .footer-box ul li {
+        margin: 12px 0;
+    }
+
+    .footer-box ul li a {
+        color: #fff;
+        text-decoration: none;
+        transition: 0.4s;
+    }
+
+    .footer-box ul li a:hover {
+        color: #00ff88;
+        padding-left: 5px;
+    }
+
+    .social-icons {
+        margin-top: 20px;
+    }
+
+    .social-icons a {
+        width: 40px;
+        height: 40px;
+        background: #111827;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 50%;
+        margin-right: 10px;
+        color: #fff;
+        text-decoration: none;
+        transition: 0.4s;
+    }
+
+    .social-icons a:hover {
+        background: #00ff88;
+        color: #000;
+        transform: translateY(-5px);
+    }
+
+    .footer-bottom {
+        text-align: center;
+        margin-top: 50px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 20px;
+        color: #aaa;
+    }
+
+    @media (min-width: 1400px) {
+
+        .footer {
+            padding: 90px 12% 25px;
+        }
+
+        .footer-container {
+            gap: 50px;
+        }
+
+        .footer-box h2,
+        .footer-box h3 {
+            font-size: 32px;
+        }
+
+        .footer-box p,
+        .footer-box ul li a {
+            font-size: 18px;
+        }
+
+        .social-icons a {
+            width: 48px;
+            height: 48px;
+            font-size: 18px;
+        }
+
+        .footer-bottom {
+            font-size: 16px;
+        }
+    }
+
+
+    @media (max-width: 1200px) {
+
+        .footer {
+            padding: 70px 6% 20px;
+        }
+
+        .footer-container {
+            gap: 30px;
+        }
+
+        .footer-box h2,
+        .footer-box h3 {
+            font-size: 26px;
+        }
+
+        .footer-box p,
+        .footer-box ul li a {
+            font-size: 15px;
+        }
+    }
+
+
+
+    @media (max-width: 992px) {
+
+        .footer-container {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .footer-box h2,
+        .footer-box h3 {
+            font-size: 24px;
+        }
+
+        .footer-box p,
+        .footer-box ul li a {
+            font-size: 14px;
+        }
+
+        .social-icons a {
+            width: 38px;
+            height: 38px;
+        }
+    }
+
+
+
+    @media (max-width: 768px) {
+
+        .footer {
+            padding: 60px 5% 20px;
+        }
+
+        .footer-container {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+
+        .footer-box {
+            margin-bottom: 20px;
+        }
+
+        .footer-box h2,
+        .footer-box h3 {
+            font-size: 22px;
+        }
+
+        .footer-box p,
+        .footer-box ul li a {
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .social-icons {
+            margin-top: 15px;
+        }
+
+        .social-icons a {
+            margin: 5px;
+        }
+
+        .footer-bottom {
+            margin-top: 30px;
+            font-size: 13px;
+        }
+    }
+
+
+
+    @media (max-width: 480px) {
+
+        .footer {
+            padding: 50px 4% 15px;
+        }
+
+        .footer-box h2,
+        .footer-box h3 {
+            font-size: 20px;
+        }
+
+        .footer-box p,
+        .footer-box ul li a {
+            font-size: 13px;
+        }
+
+        .social-icons a {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+
+        .footer-bottom {
+            font-size: 12px;
+            padding-top: 15px;
+        }
+    }
+</style>
+</head>
+
+<body>
+    <header>
+        <div class="logo"><i class="fas fa-football"></i>Football</div>
+        <nav>
+            <ul>
+                <li><a href="home1.html">Home</a></li>
+                <li><a href="About1.html">About</a></li>
+                <li><a href="OurTeam1.html">Our Team</a></li>
+                <li><a href="Gallery1.html">Gallery</a></li>
+                <li><a href="contact1.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <section class="hero">
+
+        <div class="slides">
+
+            <div class="slide"
+                style="background-image:url('https://images2.thanhnien.vn/528068263637045248/2023/10/15/cristiano-ronaldo-16973598904331934094389.jpeg');">
+
+                <div class="slide-content">
+                    <h1>Play With Passion</h1>
+                    <p>
+                        Welcome to Our football club with modern
+                    </p>
+
+                    <a href="#" class="btn">Join Team</a>
+                </div>
+            </div>
+
+            <div class="slide"
+                style="background-image:url('https://wallpapers.com/images/hd/footballer-pictures-2t8yzz1i2jz0xeei.jpg');">
+
+                <div class="slide-content">
+                    <h1>Victory Starts Here</h1>
+                    <p>
+                        Train hard, play smart, and dominate every football match
+                        with confidence and teamwork.
+                    </p>
+
+                    <a href="#" class="btn">Explore More</a>
+                </div>
+            </div>
+
+            <div class="slide"
+                style="background-image:url('https://wallpapers.com/images/hd/cristiano-ronaldo-pictures-d24of7js91do6dz6.jpg');">
+
+                <div class="slide-content">
+                    <h1>Feel The Energy</h1>
+                    <p>
+                        Experience the excitement of football with stunning visuals
+                        and smooth responsive design.
+                    </p>
+
+                    <a href="#" class="btn">Watch Matches</a>
+                </div>
+            </div>
+
+
+        </div>
+
+    </section>
+    <section class="our-team">
+
+        <div class="team-container">
+
+            <div class="team1-card">
+                <img src="https://wallpapers.com/images/hd/football-tricks-cristiano-ronaldo-iphone-ekxri41vvqw9tphh.jpg"
+                    alt="">
+            </div>
+
+            <div class="team1-card">
+                <img src="https://cdn-media.theathletic.com/cdn-cgi/image/width=1440%2cquality=70%2cformat=auto/https://cdn-media.theathletic.com/T1jQng4KWoo4_KaZ6gt28dR7e_1440x969.jpg"
+                    alt="">
+            </div>
+
+            <div class="team1-card">
+                <img src="https://wallpapers.com/images/hd/football-stars-ronaldo-messi-neymar-collage-b9mzxo0rwbw7u2ax.jpg"
+                    alt="">
+            </div>
+
+            <div class="team1-card">
+                <img src="https://wallpapers.com/images/hd/cristiano-ronaldo-manchester-united-gameplay-lcrb0yu3ukal19du.jpg"
+                    alt="">
+            </div>
+            <div class="team1-card">
+                <img src="https://wallpapers.com/images/hd/cristiano-ronaldo-manchester-united-comic-art-bxg1rbaw2b1uv3g3.jpg"
+                    alt="">
+            </div>
+
+            <div class="team1-card">
+                <img src="https://library.sportingnews.com/styles/twitter_card_120x120/s3/2024-10/Cristiano%20Ronaldo%202024-2025.jpg?itok=gRNOhO8u"
+                    alt="">
+            </div>
+
+            <div class="team1-card">
+                <img src="https://www.soccertvhd.com/wp-content/uploads/2026/05/Ronaldo-100-Saudi-Pro-League-goals-What-nextf.webp"
+                    alt="">
+            </div>
+
+            <div class="team1-card">
+                <img src="https://wallpapers.com/images/hd/tapping-back-messi-and-ronaldo-4k-btc8474h6zhq3dy8.jpg"
+                    alt="">
+            </div>
+
+        </div>
+
+    </section>
+    <section class="ranking-section">
+
+        <div class="title">
+            <h1> World Ranking</h1>
+            <p>Official Rankings 2026</p>
+        </div>
+
+        <div class="ranking-container">
+
+            <!-- MEN -->
+
+            <div class="ranking-box">
+
+                <div class="ranking-header">
+                    <span>Last official update: 08 May 2026</span>
+                    <span>Next update: 25 Sept 2026</span>
+                </div>
+
+                <div class="table-head">
+                    <div>RK</div>
+                    <div>Team</div>
+                    <div>Total Points</div>
+                    <div>+/-</div>
+                </div>
+
+                <div class="team-card">
+                    <div>1</div>
+
+                    <div class="team-info">
+                        <img src="https://flagcdn.com/w80/br.png">
+                        <span>Brazil</span>
+                    </div>
+
+                    <div class="points">1684.97</div>
+                    <div class="change">+10.93</div>
+                </div>
+
+                <div class="team-card">
+                    <div>2</div>
+
+                    <div class="team-info">
+                        <img src="https://flagcdn.com/w80/pt.png">
+                        <span>Portugal</span>
+                    </div>
+
+                    <div class="points">1575.32</div>
+                    <div class="change">+39.15</div>
+                </div>
+
+                <div class="team-card">
+                    <div>3</div>
+
+                    <div class="team-info">
+                        <img src="https://flagcdn.com/w80/es.png">
+                        <span>Spain</span>
+                    </div>
+
+                    <div class="points">1574.39</div>
+                    <div class="change">+44.72</div>
+                </div>
+
+                <div class="team-card">
+                    <div>4</div>
+
+                    <div class="team-info">
+                        <img src="https://flagcdn.com/w80/ar.png">
+                        <span>Argentina</span>
+                    </div>
+
+                    <div class="points">1513.38</div>
+                    <div class="change negative">-2.37</div>
+                </div>
+
+                <div class="team-card">
+                    <div>5</div>
+
+                    <div class="team-info">
+                        <img src="https://flagcdn.com/w80/ir.png">
+                        <span>IR Iran</span>
+                    </div>
+
+                    <div class="points">1507.71</div>
+                    <div class="change">+23.48</div>
+                </div>
+
+                <a href="#" class="ranking-btn">
+                    Men's Ranking →
+                </a>
+
+            </div>
+
+            <!-- WOMEN -->
+
+            <div class="ranking-box">
+
+                <div class="ranking-header">
+                    <span>Last official update: 08 May 2026</span>
+                    <span>Next update: 25 Sept 2026</span>
+                </div>
+
+                <div class="table-head">
+                    <div>RK</div>
+                    <div>Team</div>
+                    <div>Total Points</div>
+                    <div>+/-</div>
+                </div>
+
+                <div class="team-card">
+                    <div>1</div>
+
+                    <div class="team-info">
+                        <img src="https://flagcdn.com/w80/br.png">
+                        <span>Brazil</span>
+                    </div>
+
+                    <div class="points">1514.38</div>
+                    <div class="change">-</div>
+                </div>
+
+                <div class="team-card">
+                    <div>2</div>
+
+                    <div class="team-info">
+                        <img src="https://flagcdn.com/w80/es.png">
+                        <span>Spain</span>
+                    </div>
+
+                    <div class="points">1413.46</div>
+                    <div class="change negative">-0.31</div>
+                </div>
+
+                <div class="team-card">
+                    <div>3</div>
+
+                    <div class="team-info">
+                        <img src="https://flagcdn.com/w80/pt.png">
+                        <span>Portugal</span>
+                    </div>
+
+                    <div class="points">1378.9</div>
+                    <div class="change">+6.21</div>
+                </div>
+
+                <div class="team-card">
+                    <div>4</div>
+
+                    <div class="team-info">
+                        <img src="https://flagcdn.com/w80/ar.png">
+                        <span>Argentina</span>
+                    </div>
+
+                    <div class="points">1268.75</div>
+                    <div class="change">-</div>
+                </div>
+
+                <div class="team-card">
+                    <div>5</div>
+
+                    <div class="team-info">
+                        <img src="https://flagcdn.com/w80/it.png">
+                        <span>Italy</span>
+                    </div>
+
+                    <div class="points">1233.04</div>
+                    <div class="change">+6.64</div>
+                </div>
+
+                <a href="#" class="ranking-btn">
+                    Women's Ranking →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <footer class="footer">
+        <div class="footer-container">
+
+
+            <div class="footer-box">
+                <h2>Football Club</h2>
+                <p>
+                    Passion, teamwork, and victory. Join our football club and stay updated
+                    with the latest matches, news, and events.
+                </p>
+
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+
+            <div class="footer-box">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Players</a></li>
+                    <li><a href="#">Matches</a></li>
+                    <li><a href="#">Gallery</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+
+
+            <div class="footer-box">
+                <h3>Contact Us</h3>
+                <p>Email: footballclub@gmail.com</p>
+                <p>Phone: +91 98765 43210</p>
+                <p>Location: Bangalore, India</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Football Club | All Rights Reserved</p>
+        </div>
+    </footer>
